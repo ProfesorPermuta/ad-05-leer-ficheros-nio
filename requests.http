@@ -1,0 +1,22 @@
+GET http://localhost:8080/ficheros/info
+
+###
+GET http://localhost:8080/ficheros/string
+
+###
+GET http://localhost:8080/ficheros/lineas
+
+###
+GET http://localhost:8080/ficheros/lineas-filtradas?contiene=spring
+
+###
+GET http://localhost:8080/ficheros/hasta-fin
+
+###
+GET http://localhost:8080/ficheros/latin1
+
+###
+GET http://localhost:8080/ficheros/classpath
+
+###
+GET http://localhost:8080/ficheros/no-existe

@@ -1,0 +1,6 @@
+Primera línea
+Segunda línea con la palabra Spring
+
+Cuarta línea después de una vacía
+FIN
+Esta línea no se lee con /hasta-fin
