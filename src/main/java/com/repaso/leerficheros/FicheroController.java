@@ -15,8 +15,9 @@ import java.util.stream.Stream;
 
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Repaso 05: leer ficheros con NIO.
@@ -90,13 +91,15 @@ public class FicheroController {
 
     // Fichero que no existe -> NoSuchFileException (subclase de IOException)
     @GetMapping("/no-existe")
-    public ResponseEntity<String> noExiste() {
+    public String noExiste(HttpServletResponse response) {
         try {
-            return ResponseEntity.ok(Files.readString(Path.of("data", "no-existe.txt")));
+            return Files.readString(Path.of("data", "no-existe.txt"));
         } catch (NoSuchFileException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("El fichero no existe: " + e.getMessage());
+            response.setStatus(HttpStatus.NOT_FOUND.value());
+            return "El fichero no existe: " + e.getMessage();
         } catch (IOException | UncheckedIOException e) {
-            return ResponseEntity.internalServerError().body("Error al leer: " + e.getMessage());
+            response.setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
+            return "Error al leer: " + e.getMessage();
         }
     }
 }
